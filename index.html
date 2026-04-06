@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Orion Photos</title>
+    <title>NASA Image Browser</title>
     <link rel="preconnect" href="https://images-api.nasa.gov" />
     <link rel="preconnect" href="https://images-assets.nasa.gov" crossorigin />
     <link rel="stylesheet" href="./style.css" />
@@ -11,21 +11,112 @@
   <body>
     <main class="page">
       <header class="hero">
-        <p class="eyebrow">NASA Images API</p>
-        <h1>Latest Orion photos from NASA</h1>
+        <h1>NASA Media Search</h1>
         <p class="intro">
-          Client-side vanilla JavaScript fetches Orion imagery from NASA and shows
-          the most recent results as thumbnails.
+          Search using the full search features of the NASA Images API.
+        </p>
+
+        <form id="search-form" class="search-form">
+          <div class="search-row">
+            <input
+              id="search-query"
+              class="search-input"
+              name="q"
+              type="search"
+              value="Orion"
+              placeholder="Try Orion, Artemis, Moon, Earth"
+              autocomplete="off"
+            />
+            <button class="search-button" type="submit">Search</button>
+          </div>
+
+          <section class="filters-panel">
+            <fieldset class="filter-field primary-filter-group">
+              <div class="checkbox-group">
+                <label class="checkbox-chip">
+                  <input name="media_type" type="checkbox" value="image" checked />
+                  <span>Image</span>
+                </label>
+                <label class="checkbox-chip">
+                  <input name="media_type" type="checkbox" value="video" />
+                  <span>Video</span>
+                </label>
+                <label class="checkbox-chip">
+                  <input name="media_type" type="checkbox" value="audio" />
+                  <span>Audio</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <details class="filters-more">
+              <summary>
+                <span class="filters-more-label-closed">Show more filters</span>
+                <span class="filters-more-label-open">Show fewer filters</span>
+              </summary>
+              <div class="filters-grid">
+
+                <label class="filter-field">
+                  <span>Year start</span>
+                  <select name="year_start" id="year-start-select" data-default-year="2026">
+                    <option value="">Any</option>
+                  </select>
+                </label>
+
+                <label class="filter-field">
+                  <span>Year end</span>
+                  <select name="year_end" id="year-end-select">
+                    <option value="">Any</option>
+                  </select>
+                </label>
+                <label class="filter-field">
+                  <span>Center</span>
+                  <input name="center" type="text" value="" />
+                </label>
+                <label class="filter-field filter-field-wide">
+                  <span>Title</span>
+                  <input name="title" type="text" value="" />
+                </label>
+                <label class="filter-field filter-field-wide">
+                  <span>Description</span>
+                  <input name="description" type="text" value="" />
+                </label>
+                <label class="filter-field filter-field-wide">
+                  <span>508 Description</span>
+                  <input name="description_508" type="text" value="" />
+                </label>
+                <label class="filter-field filter-field-wide">
+                  <span>Keywords</span>
+                  <input name="keywords" type="text" value="" />
+                </label>
+                <label class="filter-field">
+                  <span>Location</span>
+                  <input name="location" type="text" value="" />
+                </label>
+                <label class="filter-field">
+                  <span>NASA ID</span>
+                  <input name="nasa_id" type="text" value="" />
+                </label>
+                <label class="filter-field">
+                  <span>Photographer</span>
+                  <input name="photographer" type="text" value="" />
+                </label>
+                <label class="filter-field">
+                  <span>Secondary Creator</span>
+                  <input name="secondary_creator" type="text" value="" />
+                </label>
+              </div>
+            </details>
+          </section>
+        </form>
+        <p id="status-summary" class="status-summary" role="status" aria-live="polite">
+          Loading photos...
         </p>
       </header>
 
-      <section class="status-panel" aria-live="polite">
-        <p id="status-message" class="status-message">Loading photos...</p>
-        <p id="results-summary" class="results-summary"></p>
-      </section>
+
 
       <section>
-        <div id="gallery" class="gallery" role="list"></div>
+        <div id="gallery" class="gallery" role="list" aria-label="NASA media results"></div>
         <div class="gallery-actions">
           <button id="show-more-button" class="show-more-button" type="button" hidden>
             Show more
@@ -47,7 +138,12 @@
       </article>
     </template>
 
-    <dialog id="photo-modal" class="photo-modal">
+    <dialog
+      id="photo-modal"
+      class="photo-modal"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-description"
+    >
       <div class="modal-shell">
         <button id="modal-close-button" class="modal-close-button" type="button" aria-label="Close photo viewer">
           Close
