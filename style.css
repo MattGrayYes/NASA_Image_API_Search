@@ -141,39 +141,49 @@ h1 {
   background: rgba(8, 14, 23, 0.72);
 }
 
-.filters-more {
-  margin-top: 0;
-  margin-left: auto;
-  flex: 0 0 auto;
+.filters-top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
 }
 
-.filters-more summary {
+.filters-more {
+  flex: 1 0 100%;
+}
+
+.filters-more:not([open]) {
+  display: none;
+}
+
+.filters-more-summary {
+  display: none;
+}
+
+.filters-more-toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.35rem;
+  flex: 0 0 auto;
   margin-left: auto;
+  border: 1px solid rgba(142, 171, 201, 0.18);
+  border-radius: 1em;
+  background: rgba(10, 17, 26, 0.9);
   cursor: pointer;
-  list-style: none;
-  padding: 0;
+  padding: 0.55rem 0.9rem;
   color: var(--text-muted);
+  font: inherit;
   font-size: 0.86rem;
   font-weight: 700;
 }
 
-.filters-more[open] {
-  flex: 1 0 100%;
-}
-
-.filters-more summary::-webkit-details-marker {
-  display: none;
-}
-
-.filters-more summary::after {
+.filters-more-toggle::after {
   content: "+";
   color: var(--accent);
 }
 
-.filters-more[open] summary::after {
+.filters-more-toggle[aria-expanded="true"]::after {
   content: "-";
 }
 
@@ -181,11 +191,11 @@ h1 {
   display: none;
 }
 
-.filters-more[open] .filters-more-label-closed {
+.filters-more-toggle[aria-expanded="true"] .filters-more-label-closed {
   display: none;
 }
 
-.filters-more[open] .filters-more-label-open {
+.filters-more-toggle[aria-expanded="true"] .filters-more-label-open {
   display: inline;
 }
 
@@ -218,7 +228,7 @@ h1 {
 }
 
 .primary-filter-group {
-  flex: 1 1 24rem;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -320,6 +330,8 @@ h1 {
 
 .show-more-button:hover,
 .show-more-button:focus-visible,
+.filters-more-toggle:hover,
+.filters-more-toggle:focus-visible,
 .search-button:hover,
 .search-button:focus-visible {
   transform: translateY(-1px);
@@ -334,6 +346,7 @@ h1 {
 .search-input:focus-visible,
 .filter-field input:focus-visible,
 .filter-field select:focus-visible,
+.filters-more-toggle:focus-visible,
 .search-button:focus-visible {
   outline: 3px solid rgba(255, 154, 107, 0.28);
   outline-offset: 2px;
@@ -579,9 +592,23 @@ h1 {
     padding: 0.7rem;
   }
 
+  .filters-top-row {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .filters-more-toggle {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+
   .filters-more {
     margin-top: 0.7rem;
-    margin-left: 0;
+  }
+
+  .filters-more:not([open]) {
+    margin-top: 0;
   }
 
   .gallery {

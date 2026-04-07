@@ -31,28 +31,36 @@
           </div>
 
           <section class="filters-panel">
-            <fieldset class="filter-field primary-filter-group">
-              <div class="checkbox-group">
-                <label class="checkbox-chip">
-                  <input name="media_type" type="checkbox" value="image" checked />
-                  <span>Image</span>
-                </label>
-                <label class="checkbox-chip">
-                  <input name="media_type" type="checkbox" value="video" />
-                  <span>Video</span>
-                </label>
-                <label class="checkbox-chip">
-                  <input name="media_type" type="checkbox" value="audio" />
-                  <span>Audio</span>
-                </label>
-              </div>
-            </fieldset>
-
-            <details class="filters-more">
-              <summary>
+            <div class="filters-top-row">
+              <fieldset class="filter-field primary-filter-group">
+                <div class="checkbox-group">
+                  <label class="checkbox-chip">
+                    <input name="media_type" type="checkbox" value="image" checked />
+                    <span>Image</span>
+                  </label>
+                  <label class="checkbox-chip">
+                    <input name="media_type" type="checkbox" value="video" />
+                    <span>Video</span>
+                  </label>
+                  <label class="checkbox-chip">
+                    <input name="media_type" type="checkbox" value="audio" />
+                    <span>Audio</span>
+                  </label>
+                </div>
+              </fieldset>
+              <button
+                id="filters-more-toggle"
+                class="filters-more-toggle"
+                type="button"
+                aria-controls="filters-more-details"
+                aria-expanded="false"
+              >
                 <span class="filters-more-label-closed">Show more filters</span>
                 <span class="filters-more-label-open">Show fewer filters</span>
-              </summary>
+              </button>
+            </div>
+            <details id="filters-more-details" class="filters-more">
+              <summary class="filters-more-summary" aria-hidden="true"></summary>
               <div class="filters-grid">
 
                 <label class="filter-field">

@@ -9,6 +9,8 @@ const galleryElement = document.querySelector("#gallery");
 const statusSummaryElement = document.querySelector("#status-summary");
 const templateElement = document.querySelector("#photo-card-template");
 const showMoreButtonElement = document.querySelector("#show-more-button");
+const filtersMoreDetailsElement = document.querySelector("#filters-more-details");
+const filtersMoreToggleElement = document.querySelector("#filters-more-toggle");
 const photoModalElement = document.querySelector("#photo-modal");
 const modalCloseButtonElement = document.querySelector("#modal-close-button");
 const modalImageElement = document.querySelector("#modal-image");
@@ -74,6 +76,17 @@ function setStatus(message, details = "") {
   statusSummaryElement.textContent = details ? `${message} ${details}` : message;
 }
 
+function syncFiltersToggleState() {
+  if (!filtersMoreDetailsElement || !filtersMoreToggleElement) {
+    return;
+  }
+
+  filtersMoreToggleElement.setAttribute(
+    "aria-expanded",
+    filtersMoreDetailsElement.open ? "true" : "false"
+  );
+}
+
 function populateYearOptions() {
   const currentYear = new Date().getFullYear();
   const yearOptions = [];
@@ -93,6 +106,21 @@ function populateYearOptions() {
       selectElement.value = defaultYear;
     }
   });
+}
+
+function initializeFiltersToggle() {
+  if (!filtersMoreDetailsElement || !filtersMoreToggleElement) {
+    return;
+  }
+
+  syncFiltersToggleState();
+
+  filtersMoreToggleElement.addEventListener("click", () => {
+    filtersMoreDetailsElement.open = !filtersMoreDetailsElement.open;
+    syncFiltersToggleState();
+  });
+
+  filtersMoreDetailsElement.addEventListener("toggle", syncFiltersToggleState);
 }
 
 function buildSearchParams() {
@@ -489,4 +517,5 @@ searchFormElement.addEventListener("submit", (event) => {
 });
 
 populateYearOptions();
+initializeFiltersToggle();
 loadPhotos();
