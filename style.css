@@ -437,7 +437,7 @@ h1 {
   padding: 0;
   border: 0;
   border-radius: 1em;
-  overflow: hidden;
+  overflow: scroll;
   background: rgba(11, 17, 27, 0.98);
   box-shadow: 0 34px 84px rgba(0, 0, 0, 0.52);
 }
@@ -468,6 +468,7 @@ h1 {
   max-width: 100%;
   max-height: calc(100vh - 1rem);
   object-fit: contain;
+
 }
 
 .modal-body {
