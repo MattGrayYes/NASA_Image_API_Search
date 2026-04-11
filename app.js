@@ -403,6 +403,7 @@ function openPhotoModal(photoId) {
 
   if (!photoModalElement.open) {
     photoModalElement.showModal();
+    setPageScrollable(false);
   }
 }
 
@@ -413,6 +414,7 @@ function closePhotoModal() {
   }
 
   photoModalElement.close();
+  setPageScrollable(true);
 }
 
 function updateShowMoreButton() {
@@ -463,6 +465,15 @@ photoModalElement.addEventListener("close", () => {
   modalMetadataElement.replaceChildren();
   downloadActionsElement.replaceChildren();
 });
+
+function setPageScrollable(scrollable){
+  if(scrollable){
+    document.body.style.overflow = "scroll";
+  }
+  else{
+    document.body.style.overflow = "hidden"
+  }
+}
 
 async function loadPhotos(params = buildSearchParams()) {
   activeSearch = params;
